@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171a16" />
+    <title>Northstar Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Northstar home">
+          <span class="brand-mark">N</span>
+          <span>Northstar</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="shop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-9Z"/><path d="M9 21v-7h6v7"/></svg>
+            <span>Discover</span>
+          </button>
+          <button class="nav-item" data-view="saved">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 17l-5.5 3.5v-17Z"/></svg>
+            <span>Saved</span>
+          </button>
+          <button class="nav-item seller-only" data-view="sell" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>Sell</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="account-card" id="accountButton" type="button">
+            <span class="avatar" id="accountAvatar">G</span>
+            <span class="account-copy">
+              <strong id="accountName">Guest</strong>
+              <small id="accountRole">Sign in to shop</small>
+            </span>
+            <span class="account-chevron">›</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <input id="searchInput" type="search" placeholder="Search products" autocomplete="off" />
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh products" title="Refresh">
+              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66"/><path d="M20 4v7h-7"/></svg>
+            </button>
+            <button class="primary-button" id="topAuthButton" type="button">Sign in</button>
+          </div>
+        </header>
+
+        <section class="content-area">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="pageEyebrow">Curated collection</p>
+              <h1 id="pageTitle">Discover products</h1>
+            </div>
+            <div class="heading-actions">
+              <select id="limitSelect" class="limit-select" aria-label="Products per page">
+                <option value="12">12 items</option>
+                <option value="20" selected>20 items</option>
+                <option value="50">50 items</option>
+              </select>
+              <button class="primary-button seller-only" id="addProductButton" type="button" hidden>
+                <span>＋</span> Add product
+              </button>
+            </div>
+          </div>
+
+          <div class="status-banner" id="statusBanner" hidden></div>
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-icon">⌕</span>
+            <h2 id="emptyTitle">No products found</h2>
+            <p id="emptyMessage">Try another search or refresh the catalog.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="overlay" id="authOverlay" hidden>
+      <section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+        <div class="modal-brand"><span class="brand-mark">N</span></div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="modal-subtitle" id="authSubtitle">Sign in to browse and manage products.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" type="button" data-auth-mode="login">Sign in</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">Create account</button>
+        </div>
+        <form id="authForm">
+          <div class="form-field register-field" hidden>
+            <label for="username">Username</label>
+            <input id="username" name="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9_]+" placeholder="northstar_user" />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required minlength="8" maxlength="72" placeholder="At least 8 characters" />
+          </div>
+          <div class="form-field register-field" hidden>
+            <label for="role">Account type</label>
+            <select id="role" name="role">
+              <option value="buyer">Buyer</option>
+              <option value="seller">Seller</option>
+            </select>
+          </div>
+          <p class="form-error" id="authError" hidden></p>
+          <button class="submit-button" id="authSubmit" type="submit">Sign in</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="overlay" id="productOverlay" hidden>
+      <section class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+        <p class="eyebrow">Catalog</p>
+        <h2 id="productModalTitle">Add product</h2>
+        <form id="productForm">
+          <input id="productId" type="hidden" />
+          <div class="form-field">
+            <label for="productTitle">Product name</label>
+            <input id="productTitle" name="title" required maxlength="200" placeholder="Wireless headphones" />
+          </div>
+          <div class="form-field">
+            <label for="productPrice">Price</label>
+            <div class="price-input"><span>$</span><input id="productPrice" name="price" type="number" required min="0" step="0.01" placeholder="99.00" /></div>
+          </div>
+          <div class="form-field">
+            <label for="productImage">Image URL</label>
+            <input id="productImage" name="image" type="url" required maxlength="2048" placeholder="https://..." />
+          </div>
+          <p class="form-error" id="productError" hidden></p>
+          <button class="submit-button" id="productSubmit" type="submit">Publish product</button>
+        </form>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
